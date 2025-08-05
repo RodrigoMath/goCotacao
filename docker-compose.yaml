@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: cotacao-app
+    # Mapeia a porta 8080 do container para a porta 8080 do seu computador
+    ports:
+      - "8080:8080"
+    # Mapeia a pasta 'data' do seu computador para a pasta 'data' dentro do container,
+    # garantindo que o arquivo do banco de dados não seja apagado
+    volumes:
+      - ./data:/app/data
